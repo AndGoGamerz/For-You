@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffc0cb; /* Pink Background */
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Heart Background Pattern */
+        body::before {
+            content: "♥";
+            position: absolute;
+            font-size: 100px;
+            color: #ffb6c1;
+            opacity: 0.3;
+            z-index: -1;
+            top: 10%; left: 10%;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+        }
+
+        #timer {
+            font-size: 80px;
+            color: #d63384;
+            font-weight: bold;
+        }
+
+        .hidden { display: none; }
+
+        img, video {
+            max-width: 90%;
+            max-height: 70vh;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* The Circle Next Button */
+        .next-btn {
+            margin-top: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #d63384;
+            color: white;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            font-size: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(214, 51, 132, 0.4);
+            margin-left: auto;
+            margin-right: auto;
+            transition: transform 0.2s;
+        }
+
+        .next-btn:hover { transform: scale(1.1); }
+
+        /* Blast Animation */
+        #blast {
+            font-size: 100px;
+            animation: explode 0.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(0.1); opacity: 1; }
+            100% { transform: scale(5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="countdown-screen">
+            <div id="timer">3</div>
+        </div>
+
+        <div id="blast-screen" class="hidden">
+            <div id="blast">💥</div>
+        </div>
+
+        <div id="photo1-screen" class="hidden">
+            <img src="https://cdn.discordapp.com/attachments/1167815448226693131/1481305333296005170/Photo_1.jpeg?ex=69b2d498&is=69b18318&hm=f8ee6554b6f0646f30c7a241c8ab86af337ed03e407fb928336077100290221f&" alt="Photo 1">
+            <button class="next-btn" onclick="showVideo()">➔</button>
+        </div>
+
+        <div id="video-screen" class="hidden">
+            <video id="myVideo" controls>
+                <source src="https://cdn.discordapp.com/attachments/1167815448226693131/1481299898895831040/Video.mp4?ex=69b2cf89&is=69b17e09&hm=6fb3adf560ae8eea9187ddc5cdf969a81bc52d18ff502c06b08ace592d395f47&" type="video/mp4">
+            </video>
+            <button class="next-btn" onclick="showFinal()">➔</button>
+        </div>
+
+        <div id="final-screen" class="hidden">
+            <img src="https://cdn.discordapp.com/attachments/1167815448226693131/1481306794981720186/Final_Photo.jpeg?ex=69b2d5f5&is=69b18475&hm=41d1770ae9298c3d7a98e65ba5e58b286f8dd2f72bbf49045ac62cd418e1c0ef&" alt="Final Photo">
+        </div>
+    </div>
+
+    <script>
+        let count = 3;
+        const timerElement = document.getElementById('timer');
+
+        // Countdown Logic
+        const interval = setInterval(() => {
+            count--;
+            if (count > 0) {
+                timerElement.innerText = count;
+            } else {
+                clearInterval(interval);
+                triggerBlast();
+            }
+        }, 1000);
+
+        function triggerBlast() {
+            document.getElementById('countdown-screen').classList.add('hidden');
+            document.getElementById('blast-screen').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('blast-screen').classList.add('hidden');
+                document.getElementById('photo1-screen').classList.remove('hidden');
+            }, 500);
+        }
+
+        function showVideo() {
+            document.getElementById('photo1-screen').classList.add('hidden');
+            document.getElementById('video-screen').classList.remove('hidden');
+            document.getElementById('myVideo').play();
+        }
+
+        function showFinal() {
+            document.getElementById('video-screen').classList.add('hidden');
+            document.getElementById('final-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
